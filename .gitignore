@@ -1,0 +1,11 @@
+# IDE
+.idea/
+
+# Claude Code: per-machine settings (the shared .claude/ folder IS committed)
+.claude/settings.local.json
+
+# OS
+.DS_Store
+
+# Challenge brief: kept locally, not tracked
+draftea-senior-backend-challenge-wallet-and-bet-settlement.html

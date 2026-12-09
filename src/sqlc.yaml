@@ -1,0 +1,35 @@
+version: "2"
+overrides:
+  go:
+    overrides:
+      - db_type: uuid
+        go_type: github.com/google/uuid.UUID
+      - db_type: timestamptz
+        go_type: time.Time
+      - db_type: date
+        go_type: time.Time
+sql:
+  - engine: postgresql
+    schema: db/migrations
+    queries: db/queries/wallet.sql
+    gen:
+      go:
+        package: store
+        out: internal/wallet/store
+        sql_package: pgx/v5
+  - engine: postgresql
+    schema: db/migrations
+    queries: db/queries/betting.sql
+    gen:
+      go:
+        package: store
+        out: internal/betting/store
+        sql_package: pgx/v5
+  - engine: postgresql
+    schema: db/migrations
+    queries: db/queries/outbox.sql
+    gen:
+      go:
+        package: store
+        out: internal/outbox/store
+        sql_package: pgx/v5

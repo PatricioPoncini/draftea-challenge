@@ -1,0 +1,18 @@
+version: "2"
+linters:
+  enable:
+    - forbidigo
+  settings:
+    forbidigo:
+      forbid:
+        - pattern: ^float(32|64)$
+          msg: money and odds are integers in minor units and OddsScale (guardrail M-1)
+        - pattern: ^math\.(Round|Floor|Ceil|Trunc)$
+          msg: rounding money through floats is forbidden (guardrail M-1)
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters: [forbidigo]
+        text: float
+      - path: internal/(betting|wallet)/store/
+        linters: [forbidigo]

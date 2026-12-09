@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: wallet_owner
+      POSTGRES_PASSWORD: wallet_owner
+      POSTGRES_DB: wallet
+    command:
+      - postgres
+      - -c
+      - max_connections=400
+      - -c
+      - shared_buffers=1GB
+    ports:
+      - "55432:5432"
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wallet_owner -d wallet"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
